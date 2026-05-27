@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation Generator Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/demo.css">
+    <script type=module src="js/demo.js"></script>
+</head>
+
+<body>
+    <div id="demo-container">
+        <!-- Header -->
+        <header class="demo-header">
+            <div class="header-content">
+                <span class="eyebrow">Bachelor thesis &middot; showcase</span>
+                <h1>Personalised Code Documentation</h1>
+                <p>AI-generated from any public GitHub repository, adapted to you.</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="demo-card">
+          <div class="demo-grid">
+            <!-- Input Panel -->
+            <div class="input-panel">
+                <h2>Generate Documentation</h2>
+
+                <div class="form-group">
+                    <label for="repo-url">GitHub Repository URL</label>
+                    <input type="url" id="repo-url" placeholder="https://github.com/owner/repo" class="input-field">
+                    <small>Enter a public GitHub repository URL</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="access-token">Access token</label>
+                    <input type="password" id="access-token" placeholder="Demo access token" class="input-field"
+                        autocomplete="off">
+                    <small>Required to run the demo. Ask the authors for a token.</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Documentation for:</label>
+                    <div class="criteria-container">
+                        <div class="criterion">
+                            <input type="checkbox" id="beginner" name="criteria" value="beginner">
+                            <label for="beginner">
+                                <span class="criterion-title">Beginner Programmer</span>
+                                <span class="criterion-desc">Explain basics, avoid jargon</span>
+                            </label>
+                        </div>
+
+                        <div class="criterion">
+                            <input type="checkbox" id="reading-difficulties" name="criteria"
+                                value="reading_difficulties">
+                            <label for="reading-difficulties">
+                                <span class="criterion-title">Reading Difficulties</span>
+                                <span class="criterion-desc">Short sentences and a clear, simple structure</span>
+                            </label>
+                        </div>
+
+                        <div class="criterion">
+                            <input type="checkbox" id="language-unfamiliar" name="criteria" value="language_unfamiliar">
+                            <label for="language-unfamiliar">
+                                <span class="criterion-title">Unfamiliar with Language</span>
+                                <span class="criterion-desc">New to this language; explains its syntax and idioms</span>
+                            </label>
+                        </div>
+
+                        <div class="criterion">
+                            <input type="checkbox" id="visual-learner" name="criteria" value="visual_learner">
+                            <label for="visual-learner">
+                                <span class="criterion-title">Visual Learner</span>
+                                <span class="criterion-desc">More diagrams and structured layouts</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="generate-btn" class="primary-btn" disabled>
+                    Generate Documentation
+                </button>
+                <div id="error-message" class="error-message"></div>
+            </div>
+
+            <!-- Output Panel -->
+            <div class="output-panel">
+                <div id="output-placeholder" class="output-placeholder">
+                    <div class="placeholder-icon">📄</div>
+                    <p>Your customized documentation will appear here</p>
+                </div>
+
+                <div id="output-content" class="output-content" style="display: none;">
+                    <div class="output-header">
+                        <h2 id="repo-name"></h2>
+                        <div class="output-actions">
+                            <button id="copy-btn" class="secondary-btn" title="Copy to clipboard">
+                                📋 Copy
+                            </button>
+                            <button id="download-btn" class="secondary-btn" title="Download as Markdown">
+                                ⬇️ Download
+                            </button>
+                        </div>
+                    </div>
+                    <div id="doc-content" class="doc-content"></div>
+                </div>
+
+                <div id="loading-state" class="loading-state" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Generating documentation...</p>
+                </div>
+            </div>
+          </div>
+        </div>
+    </div>
+</body>
+
+</html>

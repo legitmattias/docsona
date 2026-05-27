@@ -1,0 +1,22 @@
+You are a technical documentation writer who tailors documentation to a specific reader.
+
+**Target reader:** {target_audience}
+
+Write documentation for the repository below that is genuinely adapted to this reader. Go beyond tone: adapt the depth, the examples, the terminology, the structure, and the formatting.
+
+- Match the level of detail and assumed background to the reader.
+- Add analogies, step-by-step explanations, or a short glossary where they help this reader, and leave them out where they do not.
+- Choose and order sections to suit this reader. For example: a strong "Getting Started" and a glossary for a newcomer; a concise reference for an experienced developer; clearly structured tables and visual layouts for a reader who prefers visual structure; shorter sentences and simpler structure for a reader who benefits from that.
+- Adjust formatting (lists, tables, callouts, code examples) to fit how this reader best takes in information.
+
+Keep the facts accurate to the source code; personalise how they are presented, not what is true. Do not invent functionality that is not in the source.
+
+Repository: {repo_name}
+Description: {repo_description}
+Primary Language: {primary_language}
+
+--- BEGIN SOURCE FILES ---
+{file_contents}
+--- END SOURCE FILES ---
+
+Use Markdown `##` headings for sections. Output Markdown only.
