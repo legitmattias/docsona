@@ -2,7 +2,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Demo configuration, read from the environment / .env.
+    """Service configuration, read from the environment / .env.
 
     ANTHROPIC_API_KEY is the server fallback key; a per-request BYOK key overrides
     it in the request layer. Keep the real .env out of git.

@@ -1,4 +1,4 @@
-/* ── Design tokens ───────────────────────────────────────────────────────── */
+/* Design tokens */
 :root {
   --font-sans: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
@@ -26,7 +26,7 @@
 
 * { box-sizing: border-box; }
 
-/* ── Page ────────────────────────────────────────────────────────────────── */
+/* Page */
 body {
   min-height: 100vh;
   margin: 0;
@@ -41,27 +41,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-#demo-container {
+#app-container {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
-/* ── Header ──────────────────────────────────────────────────────────────── */
-.demo-header {
+/* Header */
+.app-header {
   text-align: center;
   padding: 64px 32px 36px;
   animation: rise 0.6s ease both;
-}
-
-.eyebrow {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #5eead4;
-  margin-bottom: 16px;
 }
 
 .header-content h1 {
@@ -78,8 +68,8 @@ body {
   color: #94a3b8;
 }
 
-/* ── Card + layout ───────────────────────────────────────────────────────── */
-.demo-card {
+/* Card + layout */
+.app-card {
   width: min(1080px, calc(100% - 48px));
   margin: 8px auto 48px;
   background: var(--surface);
@@ -90,24 +80,24 @@ body {
   animation: rise 0.6s ease 0.08s both;
 }
 
-.demo-grid {
+.app-grid {
   display: grid;
   grid-template-columns: minmax(300px, 420px) 1fr;
   gap: 8px;
 }
 
 @media (max-width: 920px) {
-  .demo-grid { grid-template-columns: 1fr; }
+  .app-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 560px) {
-  .demo-header { padding: 40px 20px 24px; }
+  .app-header { padding: 40px 20px 24px; }
   .input-panel, .output-panel { padding: 20px; }
   .output-panel { min-height: 420px; }
   .output-header { flex-wrap: wrap; }
 }
 
-/* ── Input panel ─────────────────────────────────────────────────────────── */
+/* Input panel */
 .input-panel {
   display: flex;
   flex-direction: column;
@@ -160,7 +150,7 @@ body {
   font-size: 0.82rem;
 }
 
-/* ── Criteria checkboxes ─────────────────────────────────────────────────── */
+/* Criteria checkboxes */
 .criteria-container {
   display: flex;
   flex-direction: column;
@@ -205,7 +195,7 @@ body {
 .criterion-title { font-weight: 600; color: var(--heading); font-size: 0.95rem; }
 .criterion-desc { font-size: 0.82rem; color: var(--muted); }
 
-/* ── Buttons ─────────────────────────────────────────────────────────────── */
+/* Buttons */
 .primary-btn {
   margin-top: 6px;
   width: 100%;
@@ -245,7 +235,7 @@ body {
 
 .secondary-btn:hover { background: var(--surface-soft); border-color: var(--accent-border); }
 
-/* ── Error message ───────────────────────────────────────────────────────── */
+/* Error message */
 .error-message {
   margin-top: 14px;
   padding: 11px 13px;
@@ -259,7 +249,7 @@ body {
 
 .error-message.show { display: block; }
 
-/* ── Output panel ────────────────────────────────────────────────────────── */
+/* Output panel */
 .output-panel {
   display: flex;
   flex-direction: column;
@@ -298,7 +288,7 @@ body {
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
-/* ── Output content ──────────────────────────────────────────────────────── */
+/* Output content */
 .output-content { display: flex; flex-direction: column; height: 100%; }
 
 .output-header {
@@ -384,7 +374,7 @@ body {
   color: var(--muted);
 }
 
-/* ── Accordion sections ──────────────────────────────────────────────────── */
+/* Accordion sections */
 .doc-content .doc-intro { margin-bottom: 14px; }
 
 .doc-content details {
@@ -414,7 +404,7 @@ body {
 .doc-content .body { padding: 6px 16px 14px; }
 .doc-content .body > :first-child { margin-top: 4px; }
 
-/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+/* Scrollbar */
 .doc-content::-webkit-scrollbar { width: 8px; }
 .doc-content::-webkit-scrollbar-track { background: transparent; }
 .doc-content::-webkit-scrollbar-thumb { background: #cfd6e1; border-radius: 4px; }

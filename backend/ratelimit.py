@@ -1,7 +1,7 @@
 """Per-IP rate limiting for the generate endpoint.
 
 Counts are kept in memory, so they reset on restart and aren't shared between
-workers. That's fine for the single-process demo; a scaled setup would need a
+workers. That's fine for a single-process deployment; a scaled setup would need a
 shared store. Behind a proxy, start uvicorn with --proxy-headers, otherwise
 every request looks like it comes from the proxy.
 """

@@ -1,7 +1,4 @@
-// The API is called with a path relative to this page, so the app works under
-// any base path (e.g. /showcase) without knowing its mount point.
-
-// DOM Elements
+// DOM elements
 const repoUrlInput = document.getElementById('repo-url');
 const accessTokenInput = document.getElementById('access-token');
 const generateBtn = document.getElementById('generate-btn');
@@ -15,10 +12,8 @@ const repoNameEl = document.getElementById('repo-name');
 const copyBtn = document.getElementById('copy-btn');
 const downloadBtn = document.getElementById('download-btn');
 
-// State
 let lastDocumentationText = '';
 
-// ── Event Listeners ────────────────────────────────────────────────────────
 repoUrlInput.addEventListener('input', () => {
   updateGenerateButtonState();
   clearErrorMessage();
@@ -35,7 +30,10 @@ generateBtn.addEventListener('click', generateDocumentation);
 copyBtn.addEventListener('click', copyToClipboard);
 downloadBtn.addEventListener('click', downloadMarkdown);
 
-// ── Update Button State ────────────────────────────────────────────────────
+criteriaCheckboxes.forEach(checkbox => {
+  checkbox.addEventListener('change', updateGenerateButtonState);
+});
+
 function updateGenerateButtonState() {
   const hasUrl = repoUrlInput.value.trim().length > 0;
   const hasToken = accessTokenInput.value.trim().length > 0;
@@ -43,12 +41,6 @@ function updateGenerateButtonState() {
   generateBtn.disabled = !(hasUrl && hasToken && hasSelectedCriteria);
 }
 
-// Update button state when criteria changes
-criteriaCheckboxes.forEach(checkbox => {
-  checkbox.addEventListener('change', updateGenerateButtonState);
-});
-
-// ── Error Handling ─────────────────────────────────────────────────────────
 function showError(message) {
   errorMessage.textContent = message;
   errorMessage.classList.add('show');
@@ -59,7 +51,6 @@ function clearErrorMessage() {
   errorMessage.classList.remove('show');
 }
 
-// ── Validate URL ──────────────────────────────────────────────────────────
 function isValidGithubUrl(url) {
   try {
     const parsed = new URL(url);
@@ -69,19 +60,16 @@ function isValidGithubUrl(url) {
   }
 }
 
-// ── Get Selected Criteria ─────────────────────────────────────────────────
 function getSelectedCriteria() {
   return Array.from(criteriaCheckboxes)
     .filter(cb => cb.checked)
     .map(cb => cb.value);
 }
 
-// ── Generate Documentation ───────────────────────────────────────────────
 async function generateDocumentation() {
   const repoUrl = repoUrlInput.value.trim();
   const criteria = getSelectedCriteria();
 
-  // Validate
   if (!repoUrl) {
     showError('Please enter a repository URL');
     return;
@@ -101,6 +89,7 @@ async function generateDocumentation() {
   showLoading();
 
   try {
+    // Relative path so it resolves regardless of the base path the app is mounted under.
     const response = await fetch('api/generate', {
       method: 'POST',
       headers: {
@@ -126,26 +115,20 @@ async function generateDocumentation() {
   }
 }
 
-// ── Display Documentation ──────────────────────────────────────────────────
 function displayDocumentation(data) {
   hideLoading();
 
-  // Extract information from response
   const repoName = data.repository_name || 'Generated Documentation';
-
-  // Store raw markdown for copy/download
   lastDocumentationText = data.documentation_markdown || '';
 
-  // Update UI (HTML is rendered server-side)
+  // HTML is rendered server-side.
   repoNameEl.textContent = repoName;
   docContent.innerHTML = data.documentation_html || '';
 
-  // Show output panel
   outputPlaceholder.style.display = 'none';
   outputContent.style.display = 'flex';
 }
 
-// ── Loading State ────────────────────────────────────────────────────────
 function showLoading() {
   outputPlaceholder.style.display = 'none';
   outputContent.style.display = 'none';
@@ -156,12 +139,10 @@ function hideLoading() {
   loadingState.style.display = 'none';
 }
 
-// ── Copy to Clipboard ──────────────────────────────────────────────────────
 async function copyToClipboard() {
   try {
     await navigator.clipboard.writeText(lastDocumentationText);
-    
-    // Visual feedback
+
     const originalText = copyBtn.textContent;
     copyBtn.textContent = '✓ Copied!';
     setTimeout(() => {
@@ -172,24 +153,22 @@ async function copyToClipboard() {
   }
 }
 
-// ── Download as Markdown ──────────────────────────────────────────────────
 function downloadMarkdown() {
   const repoName = repoNameEl.textContent || 'documentation';
   const filename = `${repoName.replace(/\s+/g, '_')}.md`;
-  
+
   const blob = new Blob([lastDocumentationText], { type: 'text/markdown' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
   a.download = filename;
-  
+
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
 
-// ── Initialize ─────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   accessTokenInput.value = localStorage.getItem('accessToken') || '';
   updateGenerateButtonState();

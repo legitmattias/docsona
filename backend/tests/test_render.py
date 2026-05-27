@@ -40,7 +40,7 @@ def test_accordion_html_structure():
     assert html.count("<details") == 2
     assert "<summary>Overview</summary>" in html
     assert '<div class="doc-intro">' in html
-    # First section open by default for the showcase.
+    # First section open by default.
     assert html.index("<details open>") < html.index("<summary>Overview")
 
 
